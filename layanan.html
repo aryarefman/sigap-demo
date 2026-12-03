@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <script src="./js/demo.js"></script>
+  <meta charset="utf-8">
+  <script src="./js/loader.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layanan | SIGAP Sampah</title>
+  <link rel="icon" href="./assets/icon-64.png">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/layanan.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="head">
+      <a class="brand" href="./index.html"><img src="./assets/logo.png" alt="">SIGAP</a>
+      <a class="chip" id="account" href="./login.html">Masuk</a>
+    </header>
+    <h1>Layanan</h1>
+    <nav class="tabs" id="tabs" aria-label="Layanan">
+      <button class="chip" type="button" data-tab="kepatuhan">Kepatuhan</button>
+      <button class="chip" type="button" data-tab="kpi">KPI kelurahan</button>
+      <button class="chip" type="button" data-tab="poin">Poin</button>
+      <button class="chip" type="button" data-tab="aduan">Aduan</button>
+      <button class="chip" type="button" data-tab="privasi">Privasi</button>
+    </nav>
+
+    <section data-view="kepatuhan">
+      <h2>Laporan pemilahan</h2>
+      <p class="muted need-login">Masuk untuk mengirim laporan.</p>
+      <form id="report" class="grid need-user" novalidate>
+        <label class="field">Pelapor<select name="reporter_type"><option value="horeka">Horeka</option><option value="rw">RW</option><option value="bank_sampah">Bank Sampah</option></select></label>
+        <label class="field">Nama<input name="reporter_name" minlength="3" maxlength="80" required></label>
+        <label class="field">Kelurahan<input name="kelurahan" maxlength="60" required></label>
+        <label class="field">Terpilah (kg)<input name="sorted_kg" type="number" inputmode="decimal" min="0.1" max="5000" step="0.1" required></label>
+        <label class="field full">Bukti foto atau resi<input name="proof" type="file" accept="image/*" required></label>
+        <button class="btn dark full" type="submit">Kirim laporan</button>
+      </form>
+      <ul class="list" id="reports"></ul>
+    </section>
+
+    <section data-view="kpi" hidden>
+      <h2>KPI per kelurahan <span class="tag">Mockup</span></h2>
+      <p class="muted">Data prototipe 30 hari. Terpilah = organik dan anorganik.</p>
+      <p class="muted need-login">Masuk untuk melihat rekap.</p>
+      <ul class="list" id="kpi"></ul>
+    </section>
+
+    <section data-view="poin" hidden>
+      <h2>Poin insentif <span class="tag">Mockup</span></h2>
+      <p class="muted">Aturan contoh: 1 kg terpilah disetujui = 1 poin. Aturan resmi ditetapkan DLH.</p>
+      <p class="muted need-login">Masuk untuk melihat poin.</p>
+      <ul class="list" id="points"></ul>
+    </section>
+
+    <section data-view="aduan" hidden>
+      <h2>Aduan warga sekitar TPA <span class="tag">Mockup</span></h2>
+      <p class="muted">Tersimpan di peramban ini saja, tidak terkirim ke DLH.</p>
+      <form id="complaint" class="grid">
+        <label class="field">Keluhan<select name="kind"><option>Bau</option><option>Asap</option><option>Indikasi kebakaran</option></select></label>
+        <label class="field">Keterangan<input name="note" maxlength="140" required></label>
+        <label class="field full">Foto<input name="photo" type="file" accept="image/*"></label>
+        <label class="check full"><input type="checkbox" name="share">Sertakan lokasi saya</label>
+        <button class="btn dark full" type="submit">Buat aduan</button>
+      </form>
+      <form id="track" class="grid">
+        <label class="field">Kode aduan<input name="code" maxlength="12"></label>
+        <button class="btn ghost" type="submit">Lacak</button>
+      </form>
+      <ul class="list" id="complaints"></ul>
+    </section>
+
+    <section data-view="privasi" hidden>
+      <h2>Persetujuan data</h2>
+      <p>Mengacu UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Naskah prototipe.</p>
+      <ul class="plain">
+        <li>Data: nama akun, nama pelapor, kelurahan, foto bukti.</li>
+        <li>Tujuan: verifikasi kepatuhan pemilahan oleh DLH.</li>
+        <li>Persetujuan dapat ditarik kapan saja.</li>
+      </ul>
+      <p class="muted need-login">Masuk untuk memberi persetujuan.</p>
+      <div class="need-user">
+        <p id="consent-state" role="status"></p>
+        <button class="btn" id="consent" type="button">Saya setuju</button>
+      </div>
+      <div id="audit-block" hidden>
+        <h2>Catatan audit</h2>
+        <ul class="list" id="audit"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="./js/api.js"></script>
+  <script src="./js/layanan.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <script src="./js/demo.js"></script>
+  <meta charset="utf-8">
+  <script src="./js/loader.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGAP Sampah | Sampah terpantau, Surabaya lega</title>
+  <meta name="description" content="Pemantauan tonase sampah dan peringatan dini kapasitas TPA Benowo, Surabaya.">
+  <link rel="icon" href="./assets/icon-64.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/landing.css">
+</head>
+<body>
+  <div class="leaves" aria-hidden="true">
+    <i class="leaf l1" data-leaf="monstera" data-speed="0.12"></i>
+    <i class="leaf l2" data-leaf="banana" data-speed="0.07"></i>
+    <i class="leaf l3" data-leaf="palm" data-speed="0.18"></i>
+    <i class="leaf l4" data-leaf="heart" data-speed="0.05"></i>
+    <i class="leaf l5" data-leaf="fern" data-speed="0.14"></i>
+    <i class="leaf l6" data-leaf="palm" data-speed="0.08"></i>
+    <i class="leaf l7" data-leaf="monstera" data-speed="0.1"></i>
+    <i class="leaf bloom f1" data-leaf="frangipani" data-speed="0.09"></i>
+    <i class="leaf bloom f2" data-leaf="paradise" data-speed="0.04"></i>
+    <i class="leaf bloom f3" data-leaf="hibiscus" data-speed="0.11"></i>
+    <i class="leaf bloom f4" data-leaf="bud" data-speed="0.06"></i>
+    <i class="leaf bloom f5" data-leaf="frangipani" data-speed="0.13"></i>
+  </div>
+  <div class="sky" aria-hidden="true" id="sky"></div>
+
+  <main class="sheet">
+    <header class="nav">
+      <a class="brand" href="#beranda"><img src="./assets/logo.png" alt="">SIGAP</a>
+      <nav aria-label="Menu utama">
+        <a href="#masalah">Masalah</a>
+        <a href="#lapangan">Lapangan</a>
+        <a href="#alur">Alur</a>
+        <a href="#alat">Alat</a>
+        <a href="#target">Target</a>
+        <a href="./layanan.html">Layanan</a>
+      </nav>
+      <a class="btn dark" href="./login.html" id="nav-cta">Masuk</a>
+    </header>
+
+    <ol class="dots" aria-label="Bagian halaman">
+      <li><a href="#beranda" aria-label="Beranda"></a></li>
+      <li><a href="#kota" aria-label="Surabaya"></a></li>
+      <li><a href="#masalah" aria-label="Masalah"></a></li>
+      <li><a href="#lapangan" aria-label="Lapangan"></a></li>
+      <li><a href="#alur" aria-label="Alur"></a></li>
+      <li><a href="#alat" aria-label="Alat"></a></li>
+      <li><a href="#target" aria-label="Target"></a></li>
+    </ol>
+
+    <section class="hero" id="beranda">
+      <div class="hero-sky" id="hero-sky" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <h1><span class="reveal">Sigap</span></h1>
+        <p class="sub"><span class="reveal">Sampah terpantau, kota lega</span></p>
+        <a class="btn" href="#masalah">Lihat caranya</a>
+        <div class="notes">
+          <div><b>9 TPS3R</b><h3>Timbang</h3><p>Smart scale mencatat setoran otomatis.</p></div>
+          <div><b>≤ 5 menit</b><h3>Peringatkan</h3><p>Target jeda data sampai ke dasbor DLH.</p></div>
+          <div><b>3 klik</b><h3>Catat</h3><p>Paling banyak, untuk input petugas.</p></div>
+        </div>
+      </div>
+      <div class="hero-art" id="hero-art"></div>
+    </section>
+
+    <section class="block city" id="kota">
+      <div class="wrap">
+        <div class="city-story">
+          <h2 class="title">Kota yang kami jaga</h2>
+          <p><b data-count="3003860">0</b> jiwa tinggal di Surabaya, <b data-count="8980">0</b> di tiap kilometer persegi.</p>
+          <p>Pada 2024 mereka menimbulkan sekitar <b data-count="1811">0</b> ton sampah sehari.</p>
+          <p>Yang tidak tertangani di sumber berakhir di satu tempat: <a href="#masalah">TPA Benowo</a>.</p>
+        </div>
+        <div class="scene collage">
+          <figure class="print a" data-depth="6"><img src="./assets/surabaya/tugu-pahlawan.png" alt="Tugu Pahlawan dengan lapangan rumput dan langit biru" width="720" height="494" loading="lazy"><figcaption>Tugu Pahlawan</figcaption></figure>
+          <figure class="print b" data-depth="16"><img src="./assets/surabaya/suramadu.png" alt="Jembatan Suramadu dilihat dari pantai saat air surut" width="720" height="482" loading="lazy"><figcaption>Jembatan Suramadu</figcaption></figure>
+          <figure class="print c" data-depth="22"><img src="./assets/surabaya/kapal-selam.png" alt="Monumen Kapal Selam di tepi sungai, dilihat dari atas" width="660" height="495" loading="lazy"><figcaption>Monumen Kapal Selam</figcaption></figure>
+          <figure class="print d" data-depth="11"><img src="./assets/surabaya/kota.png" alt="Pemandangan atap rumah dan gedung Surabaya" width="720" height="349" loading="lazy"><figcaption>Atap-atap kota</figcaption></figure>
+        </div>
+        <p class="credit">Foto Wikimedia Commons: Tugu oleh <a href="https://commons.wikimedia.org/wiki/File:Surabaya_-_Heroes_Monument,_or_Tugu_Pahlawan.jpg" target="_blank" rel="noopener">P. Hughes</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), Suramadu oleh <a href="https://commons.wikimedia.org/wiki/File:Suramadu_Bridge_5.JPG" target="_blank" rel="noopener">Sakurai Midori</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>), Kapal Selam oleh <a href="https://commons.wikimedia.org/wiki/File:Monumen_Kapal_Selam_(Submarine_Monument)_at_Surabaya.jpg" target="_blank" rel="noopener">Astralekas</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), kota oleh <a href="https://commons.wikimedia.org/wiki/File:Surabaya_City_Skyline_in_July_2025.jpg" target="_blank" rel="noopener">Rifky2011</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Diperkecil dan dipotong.</p>
+      </div>
+    </section>
+
+    <section class="block" id="masalah">
+      <div class="wrap">
+        <h2 class="title">Benowo kelebihan muatan</h2>
+        <p class="lead">Rata-rata sehari pada 2025. Setahun sebelumnya yang masuk 1.536,74 ton.</p>
+        <div class="split" id="split"></div>
+        <p class="punch">Dari tiap 100 ton yang masuk, <em>38 ton</em> tinggal di gunungan. Besok datang lagi.</p>
+        <article class="fire">
+          <figure><img src="./assets/surabaya/tpa-benowo.png" alt="Hamparan timbunan sampah di TPA Benowo" width="720" height="443" loading="lazy"><figcaption>TPA Benowo. Foto: Kementerian ESDM (domain publik), bukan foto saat kebakaran.</figcaption></figure>
+          <div class="note-paper">
+            <h3>Lalu, 19 Juli 2026</h3>
+            <p>Landfill Blok 1B terbakar sejak <strong>pukul 18.49 sampai 23.58 WIB</strong>.</p>
+            <p>Api melahap area <strong>±900 m²</strong>. <strong>8 unit pemadam</strong> turun tangan.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block footage" id="lapangan">
+      <div class="wrap">
+        <div class="field-copy">
+          <h2 class="title">Di lapangan</h2>
+          <p class="lead">Setiap truk yang masuk harus tercatat. Datanya datang dari tiga pintu.</p>
+          <ol class="doors">
+            <li data-art="phone"><b>TPS lain</b>Petugas mengetik di ponsel dan menyertakan foto bukti.</li>
+            <li data-art="scale"><b>9 TPS3R</b>Smart scale menimbang tiap setoran sendiri.</li>
+            <li data-art="bridge"><b>Jembatan timbang TPA</b>Tiap rit truk ditimbang saat tiba.</li>
+          </ol>
+        </div>
+      <div class="reel-card">
+        <video id="vid" muted loop playsinline preload="metadata" poster="./assets/footage/poster-49209.jpg">
+          <source src="./assets/footage/c-49209.mp4" type="video/mp4">
+        </video>
+        <div class="reel-bar">
+          <div class="row" role="group" aria-label="Pilih cuplikan">
+            <button class="chip" data-src="./assets/footage/c-49209.mp4" data-poster="./assets/footage/poster-49209.jpg" aria-pressed="true">Bongkar muat</button>
+            <button class="chip" data-src="./assets/footage/c-49208.mp4" data-poster="./assets/footage/poster-49208.jpg" aria-pressed="false">Pengangkutan</button>
+          </div>
+          <small>Cuplikan stok TPA, bukan rekaman Benowo. Sumber: Mixkit.</small>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="block flow" id="alur">
+      <div class="hills" id="hills" aria-hidden="true"></div>
+      <div class="wrap">
+        <h2 class="title">Dari timbangan ke keputusan</h2>
+        <p class="lead">Ikuti satu setoran sampah, dari TPS3R sampai gerbang Benowo.</p>
+        <div class="trail">
+          <svg class="trail-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 70C25 70 25 30 37.5 30S50 70 62.5 70 75 30 87.5 30"/></svg>
+          <ol class="stops" id="stops">
+            <li><h3>Ditimbang di TPS3R</h3><p>Petugas memilih organik, anorganik, atau residu. Beban terbaca otomatis.</p></li>
+            <li><h3>Dikirim</h3><p>Lewat MQTT. Sinyal putus? Data disimpan dulu, lalu dikirim ulang.</p></li>
+            <li><h3>Ditimbang lagi di Benowo</h3><p>Jembatan timbang mencatat tiap rit. Selisih janggal dengan angka hulu ditandai.</p></li>
+            <li><h3>DLH bertindak</h3><p>Dasbor menghitung sisa di atas 1.000 ton.</p>
+              <p class="flag warn"><b>Waspada</b> proyeksi hari ini melewati rata-rata 30 hari.</p>
+              <p class="flag crit"><b>Kritis</b> proyeksi residu melewati ambang.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block device" id="alat">
+      <div class="wrap">
+        <h2 class="title">Smart Scale</h2>
+        <p class="lead">Timbang, pilah, kirim.</p>
+        <div class="bench">
+          <div class="call c1"><h3>Load cell</h3><p>Menahan beban di dek. Prototipe memakai batang 5–20 kg.</p></div>
+          <div class="call c2"><h3>HX711</h3><p>Pengubah sinyal 24-bit dari load cell ke angka.</p></div>
+          <div class="stage">
+            <div class="viewer" id="viewer"></div>
+            <div class="stage-controls">
+              <div class="row" role="group" aria-label="Kategori sampah">
+                <button class="chip" data-cat="organik" aria-pressed="true">Organik</button>
+                <button class="chip" data-cat="anorganik" aria-pressed="false">Anorganik</button>
+                <button class="chip" data-cat="residu" aria-pressed="false">Residu</button>
+              </div>
+              <button class="btn" id="btn-explode" aria-pressed="false">Bongkar alat</button>
+            </div>
+          </div>
+          <div class="call c3"><h3>ESP32</h3><p>Mengirim lewat MQTT, menyimpan data saat koneksi putus.</p></div>
+          <div class="call c4"><h3>Skala 1 : 100</h3><p>1 kg di alat mini mewakili 100 kg di TPS3R.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block target" id="target">
+      <div class="wrap">
+        <div class="cut-head">
+          <h2 class="title">Kurangi dari sumber</h2>
+          <p class="lead">Geser, lihat gunungannya menyusut.</p>
+        </div>
+        <div class="heap">
+          <div id="heap"></div>
+          <p><b id="left-ton">624</b> ton menumpuk per hari</p>
+        </div>
+        <div class="ruler">
+          <div class="cut-now"><output id="cut-value" for="cut">0%</output> dikurangi di sumber</div>
+          <input type="range" id="cut" min="0" max="45" step="0.01" value="0" aria-label="Persentase pengurangan sampah di sumber">
+          <div class="pins" role="group" aria-label="Tonggak pengurangan">
+            <button class="pin" data-cut="7.43" style="--at:7.43"><b>7,43%</b>capaian 2024</button>
+            <button class="pin up" data-cut="35.29" style="--at:35.29"><b>35,29%</b>target Perwali</button>
+            <button class="pin" data-cut="38.4" style="--at:38.4"><b>38,4%</b>impas</button>
+          </div>
+          <p class="note">Ilustrasi: pengurangan dianggap langsung mengurangi ton masuk TPA. Capaian dan target resmi dihitung terhadap timbulan.</p>
+        </div>
+        <p class="kitchen">Mulailah dari dapur: sekitar <b>60%</b> sampah kota organik, <b>55,5%</b> berupa sisa makanan, dan <b>85,2%</b> timbulan datang dari rumah tangga.</p>
+        <div class="plan">
+          <h3>Sembilan bulan ke depan</h3>
+          <ol>
+            <li style="flex:3"><b>Bulan 1–3</b>Bangun dan uji di lab</li>
+            <li style="flex:4"><b>Bulan 4–7</b>Pilot, lalu 9 TPS3R</li>
+            <li style="flex:2"><b>Bulan 8–9</b>Evaluasi</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="outro">
+      <div class="outro-sky" id="outro-sky" aria-hidden="true"></div>
+      <div class="outro-art" id="outro-art"></div>
+      <div class="outro-copy">
+        <h2>Mulai catat hari ini</h2>
+        <a class="btn" href="./register.html">Buat akun petugas</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./vendor/three.min.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/scene.js"></script>
+  <script src="./js/iot3d.js"></script>
+  <script src="./js/landing.js"></script>
+</body>
+</html>
