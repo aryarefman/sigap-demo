@@ -237,11 +237,117 @@ body { padding: clamp(6px, 0.9vw, 14px); overflow-x: hidden; }
 .plan li::before { content: ""; position: absolute; left: 0; top: -12px; width: 19px; height: 19px; border-radius: 50% 50% 50% 3px; background: var(--night); }
 .plan li b { display: block; }
 
-/* Layanan: kartu putih membulat menuju portal /layanan.html */
-.services .lead { max-width: 56ch; margin-inline: auto; color: #555e65; }
+/* Layanan: pameran editorial dual HP 3D + kartu putih membulat menuju portal /layanan.html */
+.services-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 32px clamp(28px, 4.5vw, 56px);
+  align-items: center;
+  text-align: left;
+}
+.services-copy .title { color: var(--night); }
+.services-copy .lead {
+  max-width: 44ch;
+  margin-top: 16px;
+  margin-inline: 0;
+  color: #4d565b;
+  font-size: clamp(1.04rem, 1.35vw, 1.16rem);
+  font-weight: 400;
+  line-height: 1.56;
+}
+.services-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 22px;
+  margin-top: 32px;
+}
+.services-highlights b {
+  display: block;
+  font-size: clamp(1.18rem, 1.8vw, 1.44rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--deep);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.services-highlights span {
+  display: block;
+  color: #4d565b;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.44;
+}
+.services-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.services-actions .btn.layanan-cta { padding: 0 22px; }
+
+.phones-stage {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1.04 / 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.phones-stage::before {
+  content: "";
+  position: absolute;
+  inset: -4% -6% -2%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 36% 58%, rgba(150, 212, 53, 0.28), rgba(150, 212, 53, 0) 96%),
+    radial-gradient(closest-side at 68% 42%, rgba(111, 214, 152, 0.24), rgba(111, 214, 152, 0) 96%);
+}
+.phone-3d {
+  position: absolute;
+  margin: 0;
+  pointer-events: auto;
+}
+.phone-3d img {
+  width: 100%;
+  height: auto;
+  animation: phoneFloat 5.6s ease-in-out infinite alternate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s ease;
+  will-change: transform, translate;
+}
+.phone-3d.p-pwa {
+  left: 2%;
+  top: 7%;
+  width: 55%;
+  z-index: 2;
+}
+.phone-3d.p-layanan {
+  right: 1%;
+  top: 0%;
+  width: 53%;
+  z-index: 1;
+}
+.phone-3d.p-layanan img {
+  animation-duration: 6.4s;
+  animation-delay: -2.4s;
+}
+.phone-3d:hover img {
+  transform: translateY(-6px) scale(1.02);
+  filter: drop-shadow(0 22px 26px rgba(15, 74, 59, 0.16));
+}
+@keyframes phoneFloat {
+  from { translate: 0 0; }
+  to { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-3d img { animation: none; transition: none; }
+  .phone-3d:hover img { transform: none; }
+}
+
 .services-grid {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 20px; margin-top: 38px; text-align: left;
+  gap: 20px; margin-top: 46px; text-align: left;
 }
 .service-card {
   grid-column: span 2; display: flex; flex-direction: column; gap: 10px;
@@ -274,13 +380,33 @@ body { padding: clamp(6px, 0.9vw, 14px); overflow-x: hidden; }
 .service-card:focus-visible .service-arrow { transform: translateX(3px); background: var(--lime-soft); }
 .service-card h3 { font-size: 1.18rem; font-weight: 700; color: var(--night); }
 .service-card p { font-size: 0.94rem; color: #555e65; line-height: 1.48; }
-.services-cta { margin-top: 32px; display: flex; justify-content: center; }
 
 @media (max-width: 900px) {
   .collage { aspect-ratio: 1 / 1.24; }
   .print { padding: 6px 6px 5px; border-radius: 12px; }
   .print figcaption { font-size: 0.78rem; padding-top: 4px; }
-  .services-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+  .services { padding-top: 48px; }
+  .services-hero { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .phones-stage { order: -1; max-width: 400px; aspect-ratio: 1.08 / 1; }
+  .phone-3d.p-pwa { left: 1%; top: 7%; width: 55%; }
+  .phone-3d.p-layanan { right: 1%; top: 0%; width: 53%; }
+  .services-copy .lead { margin: 10px auto 0; font-size: 0.98rem; line-height: 1.48; }
+  .services-highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 340px;
+    margin: 20px auto 0;
+    text-align: left;
+  }
+  .services-highlights > div {
+    display: grid;
+    grid-template-columns: 7.2em 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+  }
+  .services-highlights b { font-size: 1.18rem; margin: 0; }
+  .services-actions { justify-content: center; margin-top: 20px; gap: 10px; }
+  .services-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; }
   .service-card,
   .service-card:nth-child(4),
   .service-card:nth-child(5) { grid-column: auto; padding: 18px 20px; }
