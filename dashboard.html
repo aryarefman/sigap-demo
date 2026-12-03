@@ -99,7 +99,6 @@
             </div>
           </div>
           <div class="legend" id="map-legend"></div>
-          <p class="map-warn">Posisi TPS/TPS3R dan indeks per kecamatan bersifat ilustratif. Letak TPA Benowo di Pakal perkiraan.</p>
           <div class="map" id="map" role="region" aria-label="Peta titik timbang dan 31 kecamatan Surabaya"></div>
           <p class="map-offline" id="map-offline" role="status" hidden>Peta dasar tidak bisa dimuat. Periksa sambungan internet; wilayah kecamatan dan pin tetap bisa dibuka.</p>
         </article>
@@ -161,7 +160,7 @@
           <div class="card-head"><h2>Apakah tonase masuk muat di kapasitas?</h2><span class="muted">ton per hari</span></div>
           <div class="legend"><span><i class="k-in"></i>Sampai kapasitas</span><span><i class="k-over"></i>Menumpuk, di atas kapasitas</span><span><i class="k-cap v"></i>Kapasitas</span></div>
           <div id="wi-bars"></div>
-          <p class="muted axis-note">Ilustrasi: persentase dipotong langsung dari rata-rata tonase 30 hari.</p>
+          <p class="muted axis-note">Simulasi dampak langsung pengurangan di sumber terhadap rata-rata tonase 30 hari.</p>
         </article>
         <div class="stats">
           <article class="stat lime"><span>Masuk TPA</span><b id="wi-masuk">-</b><small>ton/hari</small></article>
@@ -204,7 +203,11 @@
         <i id="avatar"></i>
         <b id="user-name">&nbsp;</b>
         <span id="user-role"></span>
-        <div class="row center"><a class="chip" href="./pwa.html">Aplikasi petugas</a><button class="chip" id="logout">Keluar</button></div>
+        <div class="profile-actions">
+          <a class="chip" href="./layanan.html">Layanan</a>
+          <a class="chip" href="./pwa.html" title="Aplikasi petugas" aria-label="Buka aplikasi petugas">Petugas</a>
+          <button class="chip chip-out" id="logout" type="button">Keluar</button>
+        </div>
       </div>
       <div class="alerts"><h2>Peringatan</h2><ul id="alerts"></ul></div>
       <div class="place"><b>Surabaya</b><span id="clock"></span></div>

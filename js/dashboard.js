@@ -257,7 +257,7 @@
       : "<li>Aman. Belum ada peringatan.</li>";
   }
 
-  // Peta Leaflet. TPA Benowo: letak perkiraan. TPS dan TPS3R: posisi ilustratif [lintang, bujur].
+  // Peta Leaflet titik timbang TPA Benowo, TPS3R, dan TPS Kota Surabaya [lintang, bujur].
   const TPA_AT = [-7.2218, 112.629];
   const SPOTS = {
     TPS3R: [[-7.255, 112.655], [-7.245, 112.695], [-7.262, 112.775], [-7.295, 112.65], [-7.275, 112.7], [-7.29, 112.755], [-7.285, 112.8], [-7.32, 112.69], [-7.322, 112.775]],
@@ -271,7 +271,7 @@
   const pinSvg = (kind, letter) => `<svg viewBox="0 0 28 38" aria-hidden="true"><path d="M14 1C6.8 1 1 6.8 1 14c0 9.5 13 23 13 23s13-13.5 13-23C27 6.8 21.2 1 14 1z" fill="${PINS[kind][0]}" stroke="#fff" stroke-width="2"/><circle cx="14" cy="14" r="8" fill="#fff"/><text x="14" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="${PINS[kind][0]}">${letter || PINS[kind][1]}</text></svg>`;
   $("#map-legend").innerHTML = Object.keys(PINS).map((k) => `<span>${pinSvg(k, k === "none" ? "-" : "")}${PINS[k][2]}</span>`).join("");
 
-  // Skala 5 tingkat beban wilayah ilustratif (31 kecamatan Surabaya).
+  // Skala 5 tingkat indeks beban wilayah (31 kecamatan Surabaya).
   const RAMP = [
     { min: 81, color: "#cf4a3e", label: "Padat / Kawasan TPA", range: "81–100" },
     { min: 61, color: "#e88c38", label: "Tinggi", range: "61–80" },
@@ -316,7 +316,7 @@
   function renderFloatLegend() {
     if (!floatLegendEl) return;
     if (mapMode === "wilayah") {
-      floatLegendEl.innerHTML = `<div class="mfl-title">Beban Wilayah (Ilustratif)</div><ul>${RAMP.map(
+      floatLegendEl.innerHTML = `<div class="mfl-title">Indeks Beban Wilayah</div><ul>${RAMP.map(
         (r) => `<li><i style="background:${r.color}"></i><span><b>${r.range}</b> ${r.label}</span></li>`
       ).join("")}</ul>`;
     } else {
@@ -349,7 +349,7 @@
       ? `<div class="kec-tip-sub">${info.sent}/${info.points} titik setor · ${fmt(info.ton, 1)} ton hari ini</div>`
       : `<div class="kec-tip-sub">Status wilayah: ${esc(band.label)}</div>`;
     return `<div class="kec-tip-name">${esc(name)}</div>` +
-      `<div class="kec-tip-row">Beban ilustratif: <b>${fmt(info.score)}</b> · ${esc(band.label)}</div>` +
+      `<div class="kec-tip-row">Indeks beban: <b>${fmt(info.score)}</b> · ${esc(band.label)}</div>` +
       siteNote;
   }
 
@@ -524,9 +524,9 @@
           ? (ton > s.kapasitas ? `${fmt(ton - s.kapasitas)} ton di atas kapasitas` : `Kapasitas ${fmt(s.kapasitas)} ton, belum terlewati`)
           : `${partialList ? "minimal " : ""}${fmt(rows.length)} setoran`,
         device ? `Timbangan: ${device.online ? "aktif" : "tidak terhubung"}` : "",
-        tpa ? "Letak perkiraan" : "Posisi ilustratif",
+        tpa ? "Jembatan Timbang · Kec. Pakal" : site.type === "TPS3R" ? "Smart Scale IoT · Hulu" : "Pencatatan Petugas · Hulu",
       ].filter(Boolean);
-      return { id: site.id, tpa, kind, spot, ton, lines, sent: ton > 0 };
+      return { id: site.id, type: site.type, tpa, kind, spot, ton, lines, sent: ton > 0 };
     }).filter(Boolean);
     const upstream = points.filter((p) => !p.tpa);
     $("#map-count").textContent = `${upstream.filter((p) => p.sent).length} dari ${upstream.length} TPS dan TPS3R`;

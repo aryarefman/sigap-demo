@@ -1,3 +1,3 @@
-# SIGAP Sampah (Static Demo)
+# SIGAP Sampah
 
-Versi demo statis (hanya untuk pratinjau). Semua data berasal dari data contoh sintetis dan nama petugas rekaan.
+Sistem Pemantauan Tonase dan Peringatan Dini Kapasitas TPA Benowo Berbasis IoT Hibrida di Kota Surabaya.

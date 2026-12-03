@@ -24,7 +24,7 @@
   const bg = (el) => getComputedStyle(el).getPropertyValue("--bg").trim() || "#ffffff";
   parts.slice(0, -1).forEach((el, i) => el.insertAdjacentHTML("beforeend", Scene.wave("#cdeaa0", "#9fd65a", bg(parts[i + 1]))));
   document.querySelectorAll("[data-leaf]").forEach((el) => (el.innerHTML = Scene.leaf(el.dataset.leaf)));
-  $("#sky").innerHTML = `<svg class="scene" viewBox="0 0 1200 160" preserveAspectRatio="xMaxYMin slice">${Scene.bird(850, 16, 0.7, 0)}${Scene.bird(905, 38, 0.9, 2)}${Scene.bird(818, 40, 0.45, 3)}</svg>`;
+  $("#sky").innerHTML = `<svg class="scene" viewBox="0 0 1200 160" preserveAspectRatio="xMaxYMin slice">${Scene.bird(720, 10, 0.65, 0)}${Scene.bird(775, 22, 0.8, 2)}${Scene.bird(688, 24, 0.45, 3)}</svg>`;
 
   /* Pembagian 1.624 ton: lebar pita sebanding dengan tonase (160 : 100 = 1.000 : 624). */
   const factory = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-70 0v-62l35 22v-22l35 22v-22l35 22v-62h26V0z" fill="#fff"/><path d="M38-102h23V0H38z" fill="#dfe9e2"/><path d="M-56-24h18v14h-18zM-22-24h18v14h-18zM12-24h18v14H12z" fill="#7fb7c4"/><circle cx="50" cy="-118" r="11" fill="#e8f2ea"/><circle cx="64" cy="-136" r="15" fill="#e8f2ea"/><path d="M-84 0h168v7H-84z" fill="#3d7d18"/></g>`;

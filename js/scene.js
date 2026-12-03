@@ -88,6 +88,12 @@
      <path d="M-96-30q10-18 40-18H58q34 2 42 18-10 18-42 18H-56q-30 0-40-18z" fill="#4a5a62"/><path d="M-96-30q10 18 40 18H58q32 0 42-18-8 8-42 8H-56q-30 0-40-8z" fill="#8c2f18"/>
      <path d="M-18-48v-16q0-6 8-6h22q8 0 8 6v16z" fill="#5d6f78"/><path d="M0-70v-22h8" stroke="#2f3338" stroke-width="3" fill="none"/>
      ${[-54, -36, 34, 52, 70].map((cx) => `<circle cx="${cx}" cy="-34" r="3.4" fill="#ffd93b"/>`).join("")}<path d="M-96-30h-10m4-12v24" stroke="#2f3338" stroke-width="3"/></g>`;
+  // Patung Sura dan Baya (ikon Surabaya): siluet berlapis dari foto asli Taman Suroboyo.
+  const SURA_BAYA_PATH = "M4.7 -158.0L3.8 -155.9L3.3 -152.2L1.6 -148.9L0.8 -146.0L-0.8 -143.7L-0.9 -142.3L-0.8 -138.3L1.4 -131.8L2.8 -130.1L3.4 -125.6L2.9 -123.4L0.6 -119.5L0.6 -117.3L-0.4 -114.0L0.0 -103.1L-0.5 -102.6L-1.3 -102.6L-1.8 -103.1L-2.8 -106.1L-5.0 -108.3L-6.2 -106.3L-6.2 -101.2L-9.2 -100.0L-10.4 -100.4L-10.7 -103.1L-9.7 -107.5L-9.4 -111.9L-11.1 -118.8L-11.1 -122.5L-5.9 -125.7L-4.8 -126.9L-6.5 -127.8L-10.1 -127.2L-10.7 -127.4L-9.7 -132.7L-11.1 -135.4L-14.7 -129.6L-15.3 -127.4L-15.8 -122.0L-18.2 -117.5L-18.5 -112.4L-17.8 -101.6L-18.4 -101.1L-19.4 -101.1L-19.1 -98.4L-20.0 -97.0L-21.5 -99.0L-22.7 -98.0L-23.1 -95.6L-23.9 -94.8L-24.3 -93.1L-25.8 -91.2L-25.9 -89.7L-26.8 -88.1L-26.8 -86.5L-27.8 -86.2L-27.8 -83.0L-26.9 -81.3L-26.6 -77.8L-28.0 -77.3L-31.4 -74.3L-34.6 -72.8L-39.2 -71.5L-39.1 -71.0L-37.6 -70.4L-34.6 -70.1L-30.8 -70.9L-25.6 -73.2L-24.9 -72.8L-25.4 -70.8L-30.8 -64.7L-31.5 -62.2L-31.2 -56.2L-31.4 -52.5L-34.3 -47.4L-35.8 -46.0L-37.0 -43.1L-37.3 -41.0L-37.3 -37.7L-37.0 -36.7L-37.2 -33.8L-38.3 -33.4L-38.8 -33.9L-39.6 -33.9L-39.6 -30.9L-38.3 -30.9L-34.2 -26.9L-34.4 -26.1L-33.8 -24.9L-32.9 -24.4L-33.2 -23.9L-34.3 -24.1L-34.7 -23.5L-34.4 -22.1L-34.9 -21.4L-34.4 -20.7L-37.1 -20.5L-37.3 -19.1L-38.2 -18.7L-37.8 -17.6L-38.2 -15.0L-37.8 -14.6L-34.6 -14.6L-34.4 -13.7L-37.0 -11.4L-38.1 -11.4L-38.7 -10.8L-38.7 -9.2L-39.6 -7.9L-43.7 -7.4L-45.5 -5.9L-44.5 -4.5L-43.2 -4.0L-35.7 -2.8L-33.7 -3.0L-33.2 -2.5L-30.7 -2.0L36.3 -2.1L38.6 -5.2L38.6 -6.0L40.3 -7.8L40.5 -10.3L42.4 -11.4L43.7 -11.3L44.6 -12.1L44.7 -13.2L45.4 -13.8L45.4 -15.8L39.0 -16.1L39.0 -17.5L40.2 -17.6L41.0 -18.4L41.1 -19.6L39.8 -20.0L39.3 -20.9L40.0 -21.2L39.6 -23.3L39.8 -24.9L41.1 -27.1L41.1 -30.4L43.5 -33.8L44.9 -38.0L44.9 -40.0L42.2 -45.4L43.0 -55.3L37.5 -64.4L37.5 -66.9L38.6 -70.3L41.9 -74.2L42.1 -77.4L41.7 -77.5L36.1 -72.5L34.2 -69.4L33.6 -69.9L33.6 -72.6L34.6 -75.4L34.9 -79.9L35.6 -81.4L35.9 -92.1L34.4 -96.0L30.0 -102.1L30.0 -106.7L29.5 -107.3L29.5 -108.6L30.0 -108.8L31.8 -108.2L34.2 -108.2L35.9 -108.8L36.2 -109.5L34.1 -110.6L32.1 -112.6L31.0 -115.3L28.9 -117.4L28.9 -119.4L28.2 -120.3L28.3 -124.6L26.6 -129.7L26.9 -132.3L27.4 -133.1L27.5 -140.5L27.1 -140.6L23.5 -135.9L21.5 -130.1L20.9 -126.9L18.5 -130.6L17.1 -133.9L17.5 -135.9L19.5 -138.4L19.5 -139.1L18.9 -139.6L17.1 -139.6L13.4 -135.7L13.2 -132.7L14.1 -130.1L16.3 -127.1L17.8 -123.8L18.4 -120.2L18.4 -115.5L19.0 -114.4L14.8 -111.1L14.1 -111.1L13.3 -111.9L12.4 -114.1L10.1 -112.6L9.6 -116.4L7.9 -122.2L7.8 -128.6L7.3 -129.2L7.3 -130.6L5.9 -133.1L5.8 -135.0L4.9 -136.7L4.4 -139.3L4.3 -145.5L5.8 -148.8L6.5 -153.8L6.3 -156.1ZM-4.0 -36.2L-3.8 -35.7L-4.0 -35.4L-4.1 -32.3L-4.7 -30.7L-4.8 -28.2L-5.5 -27.8L-6.5 -28.8L-6.7 -35.4L-6.0 -36.1ZM-14.2 -37.6L-14.0 -37.3L-14.1 -32.4L-15.7 -30.2L-16.6 -29.4L-16.8 -30.2L-16.3 -31.3L-16.3 -32.9L-15.8 -33.6L-15.6 -36.1L-15.3 -36.7ZM11.6 -39.0L12.3 -38.5L12.8 -37.5L12.8 -36.1L11.8 -33.9L11.4 -34.1ZM28.4 -40.1L28.7 -39.8L28.8 -38.3L28.5 -38.1L27.8 -38.2L27.8 -37.6L28.2 -37.2L28.2 -36.7L28.8 -36.3L28.8 -35.1L28.2 -34.1L27.3 -34.3L27.8 -34.8L27.7 -35.1L27.3 -35.1L26.1 -34.1L25.9 -34.7L26.8 -35.7L27.5 -35.8L27.4 -37.2L26.9 -37.7L26.9 -38.8ZM30.4 -42.4L30.8 -42.1L30.8 -40.3L30.0 -40.1L29.7 -41.6ZM-5.9 -48.5L-5.4 -48.4L-3.3 -45.9L-3.0 -44.6L-3.4 -44.2L-4.4 -44.1L-5.3 -45.6L-5.3 -46.8L-5.9 -47.6ZM-18.2 -51.7L-17.2 -49.1L-15.7 -46.9L-14.7 -42.0L-15.7 -42.0L-16.2 -44.4L-16.6 -44.5L-17.6 -43.0L-17.8 -41.5L-20.0 -36.6L-20.0 -34.8L-21.2 -30.7L-21.2 -26.9L-20.9 -26.3L-21.2 -26.0L-21.9 -26.5L-22.0 -25.6L-22.5 -25.4L-23.0 -26.0L-23.5 -29.3L-22.6 -32.4L-19.2 -40.6L-20.2 -48.9L-18.9 -51.3ZM34.1 -62.0L39.1 -53.9L39.1 -50.0L38.2 -47.5L38.2 -44.4L35.6 -41.6L35.2 -40.5L34.7 -40.8L32.9 -46.5L29.7 -50.4L32.4 -53.2L33.4 -54.9ZM-23.5 -66.0L-21.2 -63.8L-20.4 -61.6L-20.1 -55.9L-22.2 -52.4L-23.6 -51.4L-24.4 -48.6L-28.9 -43.1L-29.8 -39.5L-29.9 -34.7L-30.3 -34.4L-31.0 -34.8L-31.3 -39.3L-30.9 -46.4L-28.4 -49.1L-27.3 -51.9L-27.7 -57.3L-27.4 -62.1L-26.9 -63.1L-24.0 -66.0ZM15.3 -66.2L15.6 -65.7L15.0 -63.2L14.6 -57.9L14.1 -57.4L11.8 -57.6L11.3 -58.3L12.2 -65.6L12.6 -66.0ZM-8.9 -68.9L-8.5 -68.4L-8.5 -66.4L-10.6 -62.6L-11.1 -62.2L-11.3 -62.5L-11.3 -67.5L-11.7 -68.2L-11.4 -68.5L-9.7 -68.5ZM-2.1 -71.8L-1.3 -70.4L-0.1 -63.8L0.8 -62.2L1.9 -57.3L1.9 -48.4L1.5 -46.5L-0.1 -47.0L-1.8 -49.9L-4.8 -53.5L-4.8 -57.7L-3.8 -68.2ZM2.9 -72.6L3.9 -72.6L4.1 -72.4L3.9 -70.0L3.6 -69.8L3.3 -69.9L2.6 -72.0ZM1.9 -75.2L2.4 -75.8L4.4 -75.7L4.1 -75.2L3.5 -75.2L3.1 -74.7ZM-1.1 -87.7L1.4 -88.0L6.0 -87.2L6.0 -83.8L2.6 -86.0L1.0 -85.8L0.8 -83.7L1.5 -83.3L1.3 -82.5L2.1 -82.2L1.9 -81.6L2.8 -81.7L3.9 -80.3L3.8 -79.4L4.3 -79.1L3.9 -78.2L5.0 -78.1L5.5 -77.2L5.2 -76.3L1.4 -77.3L0.8 -77.9L0.3 -81.7L-1.4 -86.8ZM4.0 -92.9L4.8 -92.4L5.3 -90.5L5.2 -90.0L4.8 -90.1L3.5 -92.0ZM29.3 -95.3L31.0 -93.0L31.3 -88.0L30.4 -82.2L30.7 -79.1L28.5 -76.2L27.4 -76.5L27.1 -84.8L27.4 -86.2L29.4 -88.2L29.0 -90.9L27.5 -91.2L28.0 -93.4ZM21.6 -110.1L22.4 -108.3L22.9 -105.3L23.0 -93.5L23.5 -92.5L23.5 -88.1L21.5 -86.0L19.9 -83.2L19.4 -79.2L18.7 -78.8L15.7 -80.7L14.0 -81.1L12.3 -80.8L11.1 -82.1L11.1 -88.7L10.7 -89.7L10.4 -97.0L12.4 -99.2L16.3 -99.5L19.4 -101.7L19.9 -103.1L17.1 -105.5ZM-14.1 -114.6L-13.4 -114.2L-13.2 -113.0L-12.8 -112.6L-12.8 -109.2L-13.2 -108.8L-13.6 -109.1L-13.6 -110.1L-14.3 -110.9L-14.3 -113.7Z";
+  const suraBaya = (x, y, s, color = "#0e4d3a") => at(x, y, s,
+    `<ellipse cy="1" rx="34" ry="4" fill="#000" opacity=".2"/>`
+    + `<path d="${SURA_BAYA_PATH}" fill="#bfe8d6" opacity=".45" fill-rule="evenodd" transform="translate(-1.2 -1)"/>`
+    + `<path d="${SURA_BAYA_PATH}" fill="${color}" fill-rule="evenodd"/>`);
 
   // Potret ilustrasi petugas (dipakai bila belum ada foto asli). Nama dikenal menentukan perempuan atau laki-laki;
   // nama lain memakai potret netral (helm, tanpa ciri rambut).
@@ -197,13 +203,15 @@
       tugu: towers([[74, 112, 44, "#2fb3b0"], [124, 84, 34, "#43a7c9"], [262, 96, 38, "#2f9c8f"], [306, 68, 46, "#57c1a0"]]) + tugu(208, 352, 1.1),
       suramadu: towers([[92, 76, 30, "#2fb3b0"], [282, 62, 34, "#57c1a0"]]) + suramadu(200, 354, 1),
       kapal: towers([[56, 150, 36, "#2fb3b0"], [100, 106, 40, "#7fcb7a"], [296, 140, 40, "#2f9c8f"]]) + kapal(206, 350, 0.92),
-    }[o.variant];
+      surabaya: towers([[62, 132, 38, "#2fb3b0"], [108, 96, 36, "#7fcb7a"], [266, 118, 38, "#2f9c8f"], [310, 88, 42, "#57c1a0"]]) + suraBaya(200, 356, 1.05),
+    }[o.variant] || "";
+    const monument = o.variant === "surabaya" ? "" : o.variant === "kapal" ? suraBaya(128, 372, 0.60) : suraBaya(124, 366, 0.68);
     return `<svg class="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       ${o.sky ? '<rect width="400" height="500" fill="#13675a"/>' : ""}
       <g data-depth="6">${cloud(46, 70, 0.55)}${cloud(280, 128, 0.42)}${puff(168, 168, 0.3, "#fff", 0.7)}${puff(30, 196, 0.38, "#fff", 0.8)}${flock(190, 60, 0.8)}</g>
       <g data-depth="11">${plane(252, 78, 0.55)}${balloon(106, 150, 0.45)}</g>
       <g data-depth="14">${skyline}</g>
-      <g data-depth="14">${turbine(338, 332, 0.8)}${turbine(42, 345, 0.62)}<path d="M0 360c70-40 150-6 220-10s120-34 180-14v164H0z" fill="#2b8a4e"/>${pine(28, 352, 0.8)}${pine(366, 336, 0.9)}${pine(334, 344, 0.65)}${o.variant === "kota" ? house(196, 316, 0.8) : house(298, 308, 0.7)}</g>
+      <g data-depth="14">${turbine(338, 332, 0.8)}${turbine(42, 345, 0.62)}<path d="M0 360c70-40 150-6 220-10s120-34 180-14v164H0z" fill="#2b8a4e"/>${pine(28, 352, 0.8)}${pine(366, 336, 0.9)}${pine(334, 344, 0.65)}${monument}${o.variant === "kota" ? house(196, 316, 0.8) : house(298, 308, 0.7)}</g>
       <g data-depth="20"><path d="M0 408c90-34 170 24 250 4s100-24 150-12v100H0z" fill="#8fd1b9"/><path d="M0 440c100-30 150 30 260 14s90-16 140-6v52H0z" fill="#17603a"/>${truck(116, 392, 0.9)}${bins(262, 424, 0.8)}</g>
       <g data-depth="26"><path d="M0 470c30-34 64-30 80-8 24-24 60-18 70 12v26H0zM264 500c10-40 58-52 80-22 20-18 46-12 56 4v18z" fill="#0d3f2a"/></g>
     </svg>`;
@@ -261,15 +269,22 @@
     const tree = (tx, s, round) => `<g transform="translate(${tx} ${gy(tx) + 3}) scale(${s})">${round
       ? '<path d="M-2 0h4v-20h-4z" fill="#8a6a45"/><circle cy="-30" r="16" fill="#5fae20"/><path d="M0-46a16 16 0 0 1 0 32z" fill="#3d7d18"/>'
       : '<path d="M-2 0h4v-8h-4z" fill="#8a6a45"/><path d="M0-48 15-8h-30z" fill="#1c6a45"/><path d="M0-48 15-8H0z" fill="#134f33"/>'}</g>`;
-    const bs = 0.46 + 0.84 * k, ks = 0.56 + 0.72 * k, ts = 0.74 + 0.56 * k;
-    const bx = w * 0.24, tux = w * 0.57, kx = w * 0.82;
     const wide = w >= 900;
-    const mills = (wide ? [[0.035, 0.8], [0.965, 0.75]] : [[0.47, 0.45]])
+    const bs = wide ? 0.36 + 0.74 * k : 0.4 + 0.65 * k;
+    const ks = wide ? 0.5 + 0.68 * k : 0.5 + 0.62 * k;
+    const ts = 0.72 + 0.56 * k;
+    const sbs = wide ? 0.6 + 0.52 * k : 0.6 + 0.45 * k;
+    const bx = w * 0.19;
+    const tux = w * (wide ? 0.54 : 0.62);
+    const sbx = w * (wide ? 0.735 : 0.46);
+    const kx = w * (wide ? 0.865 : 0.85);
+    const mills = (wide ? [[0.03, 0.8], [0.97, 0.75]] : w >= 520 ? [[0.71, 0.45]] : [])
       .map(([f, s]) => turbine(w * f, gy(w * f) + 1, s + k * 0.2)).join("");
+    const hs = 0.62 + 0.23 * k;
     const story = wide
-      ? `${tps(w * 0.405, gy(w * 0.405) + 2, 1)}${officer(w * 0.475, gy(w * 0.475) + 2, 0.9, true)}${sacks(w * 0.12, gy(w * 0.12) + 2, 0.9)}${heap(w * 0.675, gy(w * 0.675) + 3, 0.85)}${excavator(w * 0.675, gy(w * 0.675) - 72, 0.8)}${smartScale(w * 0.52, gy(w * 0.52) + 2, 0.85)}`
+      ? `${tps(w * 0.375, gy(w * 0.375) + 2, 0.8 + 0.2 * k)}${officer(w * 0.435, gy(w * 0.435) + 2, 0.75 + 0.15 * k, true)}${w >= 1150 ? sacks(w * 0.075, gy(w * 0.075) + 2, 0.85) : ""}${heap(w * 0.625, gy(w * 0.625) + 3, hs)}${excavator(w * 0.625, gy(w * 0.625) - Math.round(85 * hs), hs * 0.92)}${smartScale(w * 0.485, gy(w * 0.485) + 2, 0.75 + 0.12 * k)}`
       : "";
-    const taken = [[bx, 195 * bs], [tux, 40 * ts], [kx, 112 * ks]].concat(wide ? [[w * 0.44, w * 0.1], [w * 0.675, 100], [w * 0.12, 45]] : [[w * 0.47, 20]]);
+    const taken = [[bx, 185 * bs], [tux, 42 * ts], [sbx, 60 * sbs], [kx, 108 * ks]].concat(wide ? [[w * 0.43, w * 0.09], [w * 0.625, 92 * hs], [w * 0.075, 42]] : [[w * 0.71, 22]]);
     const trees = Array.from({ length: Math.round(w / 150) }, (_, n) => {
       const x0 = (n + rnd(n + 7)) * 150;
       return taken.some(([c, r]) => Math.abs(x0 - c) < r) ? "" : tree(x0, 0.55 + rnd(n) * 0.4, n % 3 === 1);
@@ -280,9 +295,9 @@
     const road = (px) => base + 40 + Math.sin((px / w) * 7) * 8;
     const cs = 0.55 + 0.35 * k, onRoad = (f) => road(w * f) + 16;
     const traffic = weighbridge(w * 0.72, onRoad(0.72), cs) + truck(w * 0.28, onRoad(0.28) - 38 * cs, cs) + bins(w * (wide ? 0.55 : 0.5), onRoad(wide ? 0.55 : 0.5), cs);
-    return `<svg class="scene" viewBox="0 0 ${w} ${h}" role="img" aria-label="Panorama Surabaya dengan Suramadu, Tugu Pahlawan, Monumen Kapal Selam, dan perjalanan sampah dari TPS3R sampai TPA">
+    return `<svg class="scene" viewBox="0 0 ${w} ${h}" role="img" aria-label="Panorama Surabaya dengan Suramadu, Tugu Pahlawan, Patung Sura dan Baya, Monumen Kapal Selam, dan perjalanan sampah dari TPS3R sampai TPA">
       <g data-depth="3">${town}</g>
-      <g data-depth="8">${land(gy, "#2b8a4e")}${sea}${suramadu(bx, water, bs)}${mills}${tugu(tux, gy(tux) + 2, ts)}${kapal(kx, gy(kx) + 1, ks)}${story}${trees}</g>
+      <g data-depth="8">${land(gy, "#2b8a4e")}${sea}${suramadu(bx, water, bs)}${mills}${tugu(tux, gy(tux) + 2, ts)}${suraBaya(sbx, gy(sbx) + 3, sbs)}${kapal(kx, gy(kx) + 1, ks)}${story}${trees}</g>
       <g data-depth="8">${land(road, "#8fd1b9")}${land((px) => road(px) + 20, "#17603a")}${traffic}</g>
       <g data-depth="8">${land((px) => h - 18 + Math.sin(px / 47) * 5 + Math.sin(px / 131) * 7, "#0d3f2a")}</g>
     </svg>`;
@@ -320,5 +335,5 @@
     apply();
   }
 
-  window.Scene = { hero, city, night, day, plane, balloon, flock, leaf: leaves(), skyline, bin, bins, sacks, officer, smartScale, tps, heap, excavator, weighbridge, cloud, bird, truck, house, turbine, tugu, suramadu, kapal, avatar, wave, parallax };
+  window.Scene = { hero, city, night, day, plane, balloon, flock, leaf: leaves(), skyline, bin, bins, sacks, officer, smartScale, tps, heap, excavator, weighbridge, cloud, bird, truck, house, turbine, tugu, suramadu, kapal, suraBaya, avatar, wave, parallax };
 })();
