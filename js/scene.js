@@ -197,7 +197,7 @@
   // Langit bagian terang (hero): awan kebiruan agar terlihat di atas putih. w, h = ukuran bagian.
   function day(w, h) {
     if (w < 900) return frame(w, h, layer(8, puff(6, 14, 0.5, "#dff1f6") + puff(w - 74, 130, 0.55, "#dff1f6")) + layer(16, balloon(34, 130, 0.55) + flock(w - 80, 40, 0.7)));
-    return frame(w, h, layer(5, puff(w * 0.36, 40, 1.1, "#e1f2f6") + puff(w * 0.06, 70, 0.6, "#e8f5f8") + puff(w * 0.43, h * 0.6, 0.8, "#e8f5f8") + puff(w * 0.9, h * 0.2, 0.75, "#e1f2f6") + puff(w * 0.3, h - 245, 0.5, "#e8f5f8"))
+    return frame(w, h, layer(5, puff(w * 0.36, 40, 1.1, "#e1f2f6") + puff(w * 0.06, 70, 0.6, "#e8f5f8") + puff(w * 0.9, h * 0.2, 0.75, "#e1f2f6") + puff(w * 0.3, h - 245, 0.5, "#e8f5f8"))
       + layer(12, balloon(w * 0.49, h * 0.22, 1) + flock(w * 0.27, 90, 1))
       + layer(20, plane(w * 0.52, 62, 0.95, "#bfe0ea")));
   }
@@ -212,66 +212,77 @@
 
   let uid = 0;
 
-  // Adegan kertas berlapis asimetris: diorama 3D TPS3R sampai jembatan timbang.
+  // Adegan kertas berlapis asimetris: kontur organik, kanopi pohon menyatu, dan truk 3D DLH menembus portal.
   function hero() {
     const id = "sc" + ++uid;
+    const outerPath = "M108 86C152 38 228 28 308 46C386 38 474 62 528 118C570 168 578 248 552 332C542 406 492 482 408 532C322 572 204 568 124 504C62 454 32 372 32 284C32 202 58 134 108 86Z";
     const cutRing = (inner, fill, depth) =>
-      `<g data-depth="${depth}"><path d="M300-40A340 340 0 1 0 300 640A340 340 0 1 0 300-40Z ${inner}" fill="${fill}" fill-rule="evenodd" filter="url(#${id}rs)"/></g>`;
+      `<g data-depth="${depth}"><path d="M308-90A410 410 0 1 0 308 710A410 410 0 1 0 308-90Z ${inner}" fill="${fill}" fill-rule="evenodd" filter="url(#${id}rs)"/></g>`;
     const ringInner = [
-      // Terdalam (#3d7d0c): jendela langit dan lanskap utama
-      "M142 152C184 102 256 106 334 128C414 150 462 204 456 294C450 382 410 452 316 466C222 480 134 428 122 330C112 254 110 192 142 152Z",
-      // Tengah-dalam (#5aa013): gelombang asimetris
-      "M124 132C176 76 266 84 358 110C444 134 484 208 472 308C460 404 406 476 304 488C202 498 116 436 102 328C92 248 88 172 124 132Z",
-      // Tengah-luar (#7ac01b): teras bertumpuk lebih tebal di kanan-bawah
-      "M104 112C164 52 270 60 378 90C468 116 510 202 494 318C478 426 408 504 292 514C184 522 94 452 82 336C72 244 68 152 104 112Z",
-      // Terluar (#9dd62c): bingkai tepi atas & kanan yang mengayun
-      "M82 90C148 30 272 36 398 74C490 102 536 198 518 328C500 448 418 532 288 540C166 546 76 464 64 340C54 236 42 132 82 90Z",
+      // Terdalam (#3d7d0c): jendela langit; tepi kanan-atas dipahat menjadi gugusan daun kanopi pohon.
+      "M136 172C162 114 218 106 258 128C252 156 276 180 298 168C302 198 338 216 360 194C372 224 404 234 422 212C446 226 468 256 464 292C470 352 452 414 402 448C340 478 228 476 164 430C116 392 104 324 112 248C116 206 120 188 136 172Z",
+      // Tengah-dalam (#5aa013): lapis kanopi kedua yang bertingkat di atas cabang pohon.
+      "M114 148C148 90 218 82 272 100C274 128 298 148 322 136C332 166 364 178 388 158C402 186 436 194 456 172C482 194 496 236 490 284C494 358 470 434 410 472C340 506 214 504 138 450C88 408 78 328 86 240C90 190 96 166 114 148Z",
+      // Tengah-luar (#7ac01b): gelombang teras luar & bayangan tajuk teratas.
+      "M92 126C134 66 218 56 286 78C304 104 338 118 368 110C390 132 430 140 460 130C494 152 520 200 514 268C518 362 490 454 416 498C336 534 200 530 116 470C64 424 54 334 62 234C66 178 74 148 92 126Z",
+      // Terluar (#9dd62c): bingkai luar organik mengikuti ritme lapisan dalam.
+      "M72 104C120 42 222 34 306 56C358 72 426 84 478 112C522 142 544 204 538 286C540 382 504 478 418 522C332 558 184 554 96 488C44 436 34 338 40 228C44 166 54 128 72 104Z",
     ];
-    const hill = (d, fill) => `<path d="${d}" fill="#184206" opacity=".16" transform="translate(0 -4)"/><path d="${d}" fill="${fill}"/>`;
-    const canopy = `<g data-depth="25">`
-      + `<path d="M408 460C418 398 416 334 402 276L364 236L373 229L406 258C404 228 396 204 382 184L393 178C408 200 418 228 422 260L452 220L462 227L426 278C430 338 432 398 436 460Z" fill="#7d5634"/>`
-      + `<path d="M422 260L452 220L462 227L426 278C430 338 432 398 436 460H423C420 398 418 336 414 274Z" fill="#5e3e22"/>`
-      + `<g filter="url(#${id}rs)">`
-      + `<path d="M312 188C284 176 286 134 322 126C338 100 388 98 412 126C452 126 476 168 452 204C466 232 442 268 408 262C382 284 334 276 318 246C288 238 286 202 312 188Z" fill="#3d7d0c"/>`
-      + `<path d="M294 178C268 164 278 120 318 118C338 92 390 96 414 128C450 132 468 172 440 202C442 232 414 256 382 246C354 264 316 250 306 222C280 214 274 190 294 178Z" fill="#5aa013"/>`
-      + `<path d="M302 168C282 152 296 116 332 118C354 96 398 106 412 136C440 144 446 180 420 198C414 222 386 234 362 222C338 232 310 216 306 192C290 186 288 174 302 168Z" fill="#7ac01b"/>`
-      + `</g></g>`;
-    return `<svg class="scene" viewBox="0 0 600 600" role="img" aria-label="Ilustrasi alur sampah: dipilah di TPS3R, ditimbang, lalu diangkut ke TPA">
+    const hill = (d, fill) => `<path d="${d}" fill="#184206" opacity=".14" transform="translate(0 -4)"/><path d="${d}" fill="${fill}"/>`;
+    const treeTrunk = `<g data-depth="15">`
+      + `<path d="M398 446C410 386 410 326 400 268L334 196L344 188L400 242C398 214 392 192 380 176L392 170C406 190 416 218 420 250L446 206L456 214L426 270C430 332 432 390 436 446Z" fill="#7d5634"/>`
+      + `<path d="M418 256L446 206L456 214L426 270C430 332 432 390 436 446H420C418 388 416 330 412 268Z" fill="#5e3e22"/>`
+      + `</g>`;
+    return `<svg class="scene" viewBox="-52 -18 700 654" role="img" aria-label="Ilustrasi alur sampah: dipilah di TPS3R, ditimbang Smart Scale, hingga diangkut truk DLH Surabaya">
       <defs>
-        <filter id="${id}rs" x="-14%" y="-14%" width="128%" height="128%"><feDropShadow dx="-3" dy="7" stdDeviation="7" flood-color="#153804" flood-opacity=".36"/></filter>
-        <clipPath id="${id}outer"><circle cx="300" cy="300" r="286"/></clipPath>
+        <filter id="${id}rs" x="-14%" y="-14%" width="128%" height="128%"><feDropShadow dx="-3" dy="7" stdDeviation="7" flood-color="#153804" flood-opacity=".34"/></filter>
+        <filter id="${id}outersh" x="-12%" y="-12%" width="124%" height="126%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1a4608" flood-opacity=".22"/></filter>
+        <clipPath id="${id}outer"><path d="${outerPath}"/></clipPath>
         <linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ad2ec"/><stop offset=".6" stop-color="#96e7f2"/><stop offset="1" stop-color="#cef7f0"/></linearGradient>
         <radialGradient id="${id}halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff8b8" stop-opacity=".75"/><stop offset=".6" stop-color="#ffe77a" stop-opacity=".28"/><stop offset="1" stop-color="#ffe77a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${id}tsh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#123806" stop-opacity=".34"/><stop offset=".62" stop-color="#164208" stop-opacity=".16"/><stop offset="1" stop-color="#164208" stop-opacity="0"/></radialGradient>
       </defs>
-      <ellipse cx="300" cy="574" rx="206" ry="19" fill="#2c5c0c" opacity=".18"/>
-      <g clip-path="url(#${id}outer)">
-        <rect width="600" height="600" fill="url(#${id}sky)"/>
-        <g data-depth="5"><circle cx="192" cy="184" r="68" fill="url(#${id}halo)"/><circle cx="192" cy="187" r="36" fill="#d49e00" opacity=".2"/><circle cx="192" cy="184" r="36" fill="#ffd93b"/></g>
-        <g data-depth="8">
-          <path d="M108 386L238 286L284 308L340 250L490 374V440H108Z" fill="#3f5160"/>
-          <path d="M340 250L490 374V440H322L346 324Z" fill="#2c3a46"/>
-          <path d="M238 286L284 308L258 368H226Z" fill="#32414e"/>
+      <ellipse cx="326" cy="566" rx="194" ry="17" fill="url(#${id}tsh)"/>
+      <g filter="url(#${id}outersh)">
+        <g clip-path="url(#${id}outer)">
+          <rect x="-40" y="-40" width="680" height="680" fill="url(#${id}sky)"/>
+          <g data-depth="4">
+            <circle cx="184" cy="176" r="66" fill="url(#${id}halo)"/>
+            <circle cx="184" cy="179" r="35" fill="#d49e00" opacity=".2"/>
+            <circle cx="184" cy="176" r="35" fill="#ffd93b"/>
+            ${bird(214, 128, 0.42, 2.5, -5)}${bird(146, 226, 0.28, 3.1, 3)}
+          </g>
+          <g data-depth="7">
+            <path d="M104 388L226 278L274 304L326 248L474 376V450H104Z" fill="#3f5160"/>
+            <path d="M326 248L474 376V450H314L334 318Z" fill="#2c3a46"/>
+            <path d="M226 278L274 304L248 364H214Z" fill="#32414e"/>
+          </g>
+          <g data-depth="10">
+            ${hill("M70 358C148 328 220 344 290 354C360 362 434 326 524 352V480H70Z", "#84c61e")}
+            ${turbine(156, 352, 0.84)}${turbine(186, 360, 0.58)}${tps(284, 364, 0.74)}
+          </g>
+          <g data-depth="14">
+            ${hill("M70 398C156 368 228 396 318 386C394 378 448 378 524 396V520H70Z", "#589f18")}
+            ${officer(238, 396, 0.68)}${smartScale(342, 398, 0.70)}
+          </g>
+          ${treeTrunk}
+          <g data-depth="16">
+            ${hill("M70 434C166 416 254 442 344 428C412 418 462 424 524 434V580H70Z", "#397f14")}
+          </g>
+          ${cutRing(ringInner[0], "#3d7d0c", 12)}
+          ${cutRing(ringInner[1], "#5aa013", 16)}
+          <g data-depth="18">${cloud(64, 272, 0.68)}${bird(354, 124, 0.54, 1.9, -5)}</g>
+          ${cutRing(ringInner[2], "#7ac01b", 20)}
+          <g data-depth="22">${bird(414, 96, 0.48, 2.6, 5)}</g>
+          ${cutRing(ringInner[3], "#9dd62c", 24)}
         </g>
-        <g data-depth="12">
-          ${hill("M70 368C148 334 220 352 292 362C364 372 442 332 530 360V480H70Z", "#84c61e")}
-          ${turbine(154, 360, 0.86)}${turbine(186, 370, 0.62)}${tps(292, 374, 0.78)}
-        </g>
-        <g data-depth="17">
-          ${hill("M70 412C154 376 226 410 316 398C400 388 456 384 530 402V520H70Z", "#589f18")}
-          ${officer(220, 412, 0.72)}${smartScale(340, 412, 0.74)}
-        </g>
-        <g data-depth="22">
-          ${hill("M70 448C152 424 232 452 318 442C396 432 456 438 530 448V600H70Z", "#327616")}
-          ${weighbridge(296, 456, 0.66)}
-        </g>
-        ${canopy}
-        ${cutRing(ringInner[0], "#3d7d0c", 10)}
-        ${cutRing(ringInner[1], "#5aa013", 14)}
-        ${cutRing(ringInner[2], "#7ac01b", 18)}
-        ${cutRing(ringInner[3], "#9dd62c", 22)}
       </g>
-      <g data-depth="36">${cloud(14, 224, 0.96)}${cloud(468, 314, 1.02)}${cloud(44, 294, 0.64)}${cloud(510, 374, 0.66)}</g>
-      <g data-depth="46">${bird(354, 86, 0.86, 0, -5)}${bird(442, 114, 0.62, 1.4, 4)}${bird(248, 128, 0.44, 2.5, -4)}${bird(190, 246, 0.32, 3.1, 3)}${bird(256, 234, 0.36, 1.2, -3)}</g>
+      <g data-depth="30">${cloud(-24, 184, 0.90)}${cloud(462, 294, 0.98)}${cloud(504, 354, 0.62)}</g>
+      <g data-depth="34">
+        <ellipse cx="108" cy="574" rx="136" ry="18" transform="rotate(-8 108 574)" fill="url(#${id}tsh)"/>
+        <image href="./assets/truk-sampah-3d.png" x="-34" y="414" width="284" height="191" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+      <g data-depth="42">${bird(374, 44, 0.84, 0, -6)}${bird(466, 80, 0.62, 1.4, 4)}</g>
     </svg>`;
   }
 

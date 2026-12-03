@@ -26,9 +26,9 @@
   document.querySelectorAll("[data-leaf]").forEach((el) => (el.innerHTML = Scene.leaf(el.dataset.leaf)));
   $("#sky").innerHTML = `<svg class="scene" viewBox="0 0 1200 160" preserveAspectRatio="xMaxYMin slice">${Scene.bird(720, 10, 0.65, 0, -5)}${Scene.bird(775, 22, 0.8, 2, 4)}${Scene.bird(688, 24, 0.45, 3, -8)}</svg>`;
 
-  /* Pembagian 1.624 ton: aliran Sankey proporsional (61,6% diolah PSEL vs 38,4% menumpuk). */
+  /* Pembagian 1.624 ton: diagram Sankey editorial terbuka tanpa kartu (61,6% diolah PSEL vs 38,4% menumpuk). */
   const factory = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">`
-    + `<rect x="-78" y="-2" width="156" height="8" rx="4" fill="#d9ebd0"/>`
+    + `<ellipse cx="0" cy="4" rx="82" ry="6" fill="#cfe2c3"/>`
     + `<path d="M-68 0V-58L-35-38V-58L-2-38V-58L32-38V-58H58V0Z" fill="#eef5ee" stroke="#c8d8c9" stroke-width="1.5" stroke-linejoin="round"/>`
     + `<path d="M22-38L32-58H58V0H22Z" fill="#dfeae1"/>`
     + `<rect x="38" y="-98" width="20" height="98" rx="3" fill="#cfdcd3" stroke="#bac9be" stroke-width="1.2"/>`
@@ -41,96 +41,73 @@
   const mound = Scene.heap;
   function split(narrow) {
     const defs = `<defs>
-      <filter id="sk-sh" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#194a14" flood-opacity=".13"/></filter>
-      <filter id="sk-sh-sm" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#194a14" flood-opacity=".11"/></filter>
-      <linearGradient id="flow-ok" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#87cd2e"/><stop offset=".55" stop-color="#48a836"/><stop offset="1" stop-color="#1b6b36"/></linearGradient>
-      <linearGradient id="flow-over" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2a036"/><stop offset=".55" stop-color="#e5662f"/><stop offset="1" stop-color="#c3411e"/></linearGradient>
-      <linearGradient id="flow-ok-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87cd2e"/><stop offset="1" stop-color="#1b6b36"/></linearGradient>
-      <linearGradient id="flow-over-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a036"/><stop offset="1" stop-color="#c3411e"/></linearGradient>
-      <linearGradient id="intake-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#277f3c"/><stop offset="1" stop-color="#16572b"/></linearGradient>
+      <filter id="sk-trunk" x="-12%" y="-14%" width="124%" height="132%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#174a14" flood-opacity=".14"/></filter>
+      <linearGradient id="flow-ok" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#87cd2e"/><stop offset=".55" stop-color="#3c9e35"/><stop offset=".9" stop-color="#1d7036"/><stop offset="1" stop-color="#1d7036" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="flow-over" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2a036"/><stop offset=".55" stop-color="#df5f2d"/><stop offset=".9" stop-color="#b8401f"/><stop offset="1" stop-color="#b8401f" stop-opacity=".28"/></linearGradient>
+      <linearGradient id="flow-ok-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87cd2e"/><stop offset=".55" stop-color="#3c9e35"/><stop offset=".86" stop-color="#1d7036"/><stop offset="1" stop-color="#1d7036" stop-opacity="0"/></linearGradient>
+      <linearGradient id="flow-over-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a036"/><stop offset=".55" stop-color="#df5f2d"/><stop offset=".86" stop-color="#b8401f"/><stop offset="1" stop-color="#b8401f" stop-opacity="0"/></linearGradient>
+      <linearGradient id="intake-grad" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#489e26"/><stop offset=".55" stop-color="#287c35"/><stop offset="1" stop-color="#175a2b"/></linearGradient>
     </defs>`;
     if (narrow) {
-      const nDefs = `<defs>${defs.slice(6, -7)}
-        <clipPath id="sk-mc-l"><rect x="12" y="246" width="170" height="284" rx="22"/></clipPath>
-        <clipPath id="sk-mc-r"><rect x="198" y="246" width="170" height="284" rx="22"/></clipPath>
-      </defs>`;
-      const body = `${nDefs}
-        <path d="M35 112C35 186 34 186 34 258H160C160 186 220 186 220 112Z" fill="url(#flow-ok-v)"/>
-        <path d="M220 112C220 186 244 186 244 258H323C323 186 335 186 335 112Z" fill="url(#flow-over-v)"/>
-        <path d="M52 122C52 186 48 186 48 246" stroke="#fff" stroke-opacity=".26" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <path d="M234 122C234 186 256 186 256 246" stroke="#fff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <rect x="12" y="8" width="356" height="114" rx="22" fill="url(#intake-grad)" filter="url(#sk-sh)"/>
-        <rect x="35" y="116" width="185" height="6" rx="3" fill="#96d435"/><rect x="220" y="116" width="115" height="6" rx="3" fill="#f2a51a"/>
-        <rect x="24" y="24" width="112" height="78" rx="16" fill="#fff" fill-opacity=".97"/>
-        <rect x="34" y="84" width="92" height="5" rx="2.5" fill="#d9e8d2"/>
-        ${Scene.truck(35, 44, 0.96)}
-        <g font-family="Outfit, sans-serif">
-          <text x="154" y="58" font-size="28" font-weight="800" fill="#fff">1.624 ton/hari</text>
-          <text x="154" y="82" font-size="14" font-weight="400" fill="#e4f5c4">masuk TPA Benowo</text>
-        </g>
-        <rect x="12" y="246" width="170" height="284" rx="22" fill="#fff" stroke="#dce8d3" stroke-width="1.5" filter="url(#sk-sh)"/>
-        <rect x="12" y="246" width="170" height="7" fill="#1b6b36" clip-path="url(#sk-mc-l)"/>
-        ${factory(97, 376, 0.72)}
+      const body = `${defs}
+        <path d="M134 108C134 176 48 176 48 244C48 262 146 262 146 244C146 176 268 176 268 108Z" fill="url(#flow-ok-v)"/>
+        <path d="M268 108C268 176 250 176 250 244C250 262 320 262 320 244C320 176 354 176 354 108Z" fill="url(#flow-over-v)"/>
+        <path d="M150 120C150 176 66 178 66 232" stroke="#fff" stroke-opacity=".24" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M282 120C282 176 266 178 266 232" stroke="#fff" stroke-opacity=".22" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="60" cy="86" rx="46" ry="6" fill="#d3e6c2"/>
+        ${Scene.truck(18, 46, 0.94)}
+        <rect x="118" y="10" width="250" height="102" rx="20" fill="url(#intake-grad)" filter="url(#sk-trunk)"/>
+        <rect x="132" y="106" width="134" height="5" rx="2.5" fill="#96d435"/><rect x="270" y="106" width="84" height="5" rx="2.5" fill="#f2a51a"/>
         <g text-anchor="middle" font-family="Outfit, sans-serif">
-          <text x="97" y="432" font-size="29" font-weight="800" fill="#1b6b36">1.000 ton</text>
-          <rect x="20" y="449" width="154" height="30" rx="15" fill="#e4f5c4"/>
-          <text x="97" y="468" font-size="11.5" font-weight="600" fill="#173b0c">sanggup diolah (61,6%)</text>
-          <text x="97" y="502" font-size="11.5" fill="#555e65">Kapasitas PSEL Benowo</text>
+          <text x="243" y="58" font-size="34" font-weight="800" fill="#fff">1.624</text>
+          <text x="243" y="82" font-size="14" font-weight="500" fill="#e4f5c4">ton masuk tiap hari</text>
+          <text x="128" y="190" font-size="16" font-weight="700" fill="#fff">61,6%</text>
+          <text x="294" y="190" font-size="16" font-weight="700" fill="#fff">38,4%</text>
         </g>
-        <rect x="198" y="246" width="170" height="284" rx="22" fill="#fff" stroke="#f0d9cf" stroke-width="1.5" filter="url(#sk-sh)"/>
-        <rect x="198" y="246" width="170" height="7" fill="#e4572e" clip-path="url(#sk-mc-r)"/>
-        <ellipse cx="283" cy="378" rx="64" ry="7" fill="#efe2d4"/>
-        ${mound(283, 376, 0.68)}${Scene.excavator(271, 316, 0.52)}
+        ${factory(96, 362, 0.78)}
         <g text-anchor="middle" font-family="Outfit, sans-serif">
-          <text x="283" y="432" font-size="29" font-weight="800" fill="#b8401f">624 ton</text>
-          <rect x="204" y="449" width="158" height="30" rx="15" fill="#ffe7de"/>
-          <text x="283" y="468" font-size="10.4" font-weight="600" fill="#8f2910">menumpuk tiap hari (38,4%)</text>
-          <text x="283" y="502" font-size="11.5" fill="#555e65">Sisa ke blok timbunan</text>
+          <text x="96" y="412" font-size="34" font-weight="800" fill="#1b6b36">1.000</text>
+          <text x="96" y="436" font-size="14" font-weight="500" fill="#173b0c">ton sanggup diolah</text>
+          <text x="96" y="458" font-size="11.5" fill="#555e65">Kapasitas PSEL gasifikasi</text>
+        </g>
+        <ellipse cx="284" cy="364" rx="68" ry="7" fill="#dfcfb8"/>
+        ${mound(284, 362, 0.72)}${Scene.excavator(273, 300, 0.54)}
+        <g text-anchor="middle" font-family="Outfit, sans-serif">
+          <text x="284" y="412" font-size="34" font-weight="800" fill="#b8401f">624</text>
+          <text x="284" y="436" font-size="14" font-weight="500" fill="#7a2712">ton menumpuk</text>
+          <text x="284" y="458" font-size="11.5" fill="#555e65">Sisa ke blok timbunan</text>
         </g>`;
-      return `<svg viewBox="0 0 380 546" role="img" aria-label="Dari 1.624 ton per hari yang masuk TPA Benowo, 1.000 ton sanggup diolah (61,6%) dan 624 ton menumpuk tiap hari (38,4%)">${body}</svg>`;
+      return `<svg viewBox="0 0 380 476" role="img" aria-label="Dari 1.624 ton per hari yang masuk TPA Benowo, 1.000 ton sanggup diolah (61,6%) dan 624 ton menumpuk tiap hari (38,4%)">${body}</svg>`;
     }
-    const wDefs = `<defs>${defs.slice(6, -7)}
-      <clipPath id="sk-clip-top"><rect x="646" y="12" width="422" height="172" rx="24"/></clipPath>
-      <clipPath id="sk-clip-bot"><rect x="646" y="208" width="422" height="172" rx="24"/></clipPath>
-    </defs>`;
-    const wideBody = `${wDefs}
-      <path d="M144 185H180V197H144Z" fill="#cfe6be"/><circle cx="162" cy="191" r="4" fill="#5fae20"/>
-      <path d="M372 84C506 84 514 36 654 36V160C514 160 506 213 372 213Z" fill="url(#flow-ok)"/>
-      <path d="M372 213C506 213 514 252 654 252V330C514 330 506 294 372 294Z" fill="url(#flow-over)"/>
-      <path d="M382 96C508 96 516 48 644 48" stroke="#fff" stroke-opacity=".26" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <path d="M382 225C508 225 516 264 644 264" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <rect x="12" y="138" width="136" height="104" rx="22" fill="#fff" stroke="#dce8d3" stroke-width="1.5" filter="url(#sk-sh-sm)"/>
-      <rect x="26" y="210" width="108" height="6" rx="3" fill="#dce8d3"/>
-      ${Scene.truck(32, 168, 1.12)}
-      <rect x="176" y="76" width="204" height="226" rx="24" fill="url(#intake-grad)" filter="url(#sk-sh)"/>
-      <rect x="372" y="84" width="8" height="129" rx="3" fill="#96d435"/><rect x="372" y="213" width="8" height="81" rx="3" fill="#f2a51a"/>
+    const wideBody = `${defs}
+      <path d="M366 72C496 72 544 96 670 98C686 98 688 146 670 146C544 146 496 208 366 208Z" fill="url(#flow-ok)"/>
+      <path d="M366 208C496 208 544 294 676 308C692 310 694 344 676 344C544 344 496 292 366 292Z" fill="url(#flow-over)"/>
+      <path d="M380 88C498 88 546 110 652 112" stroke="#fff" stroke-opacity=".24" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M380 222C498 222 546 304 654 316" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="78" cy="212" rx="64" ry="8" fill="#d3e6c2"/>
+      ${Scene.truck(28, 166, 1.16)}
+      <rect x="166" y="64" width="206" height="236" rx="22" fill="url(#intake-grad)" filter="url(#sk-trunk)"/>
+      <rect x="366" y="72" width="6" height="134" rx="3" fill="#96d435"/><rect x="366" y="209" width="6" height="83" rx="3" fill="#f2a51a"/>
       <g text-anchor="middle" font-family="Outfit, sans-serif">
-        <rect x="212" y="100" width="128" height="24" rx="12" fill="#fff" fill-opacity=".16"/>
-        <text x="276" y="116" font-size="12" font-weight="500" fill="#e4f5c4">Rata-rata harian</text>
-        <text x="276" y="182" font-size="50" font-weight="800" fill="#fff">1.624</text>
-        <text x="276" y="214" font-size="19" font-weight="600" fill="#d9f5a8">ton/hari</text>
-        <text x="276" y="244" font-size="14" font-weight="400" fill="#fff" fill-opacity=".88">masuk TPA Benowo</text>
+        <text x="268" y="176" font-size="54" font-weight="800" fill="#fff">1.624</text>
+        <text x="268" y="210" font-size="16" font-weight="500" fill="#e4f5c4">ton masuk tiap hari</text>
+        <text x="518" y="138" font-size="22" font-weight="700" fill="#fff">61,6%</text>
+        <text x="518" y="278" font-size="22" font-weight="700" fill="#fff">38,4%</text>
       </g>
-      <rect x="646" y="12" width="422" height="172" rx="24" fill="#fff" stroke="#dce8d3" stroke-width="1.5" filter="url(#sk-sh)"/>
-      <rect x="646" y="12" width="422" height="7" fill="#1b6b36" clip-path="url(#sk-clip-top)"/>
-      ${factory(740, 156, 0.88)}
+      ${factory(734, 146, 1.04)}
       <g font-family="Outfit, sans-serif">
-        <text x="836" y="84" font-size="40" font-weight="800" fill="#1b6b36">1.000 ton</text>
-        <rect x="836" y="102" width="198" height="32" rx="16" fill="#e4f5c4"/>
-        <text x="935" y="123" text-anchor="middle" font-size="14" font-weight="600" fill="#173b0c">sanggup diolah (61,6%)</text>
-        <text x="836" y="156" font-size="13" fill="#555e65">Kapasitas PSEL gasifikasi</text>
+        <text x="836" y="102" font-size="50" font-weight="800" fill="#1b6b36">1.000</text>
+        <text x="836" y="130" font-size="18" font-weight="500" fill="#173b0c">ton sanggup diolah</text>
+        <text x="836" y="154" font-size="13.5" fill="#555e65">Kapasitas PSEL gasifikasi</text>
       </g>
-      <rect x="646" y="208" width="422" height="172" rx="24" fill="#fff" stroke="#f0d9cf" stroke-width="1.5" filter="url(#sk-sh)"/>
-      <rect x="646" y="208" width="422" height="7" fill="#e4572e" clip-path="url(#sk-clip-bot)"/>
-      <ellipse cx="740" cy="361" rx="74" ry="8" fill="#efe2d4"/>
-      ${mound(740, 358, 0.82)}${Scene.excavator(726, 286, 0.62)}
+      <ellipse cx="734" cy="346" rx="92" ry="9" fill="#dfcfb8"/>
+      ${mound(734, 344, 0.88)}${Scene.excavator(720, 268, 0.66)}
       <g font-family="Outfit, sans-serif">
-        <text x="836" y="280" font-size="40" font-weight="800" fill="#b8401f">624 ton</text>
-        <rect x="836" y="298" width="212" height="32" rx="16" fill="#ffe7de"/>
-        <text x="942" y="319" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8f2910">menumpuk tiap hari (38,4%)</text>
-        <text x="836" y="352" font-size="13" fill="#555e65">Sisa residu ke blok timbunan</text>
+        <text x="836" y="294" font-size="50" font-weight="800" fill="#b8401f">624</text>
+        <text x="836" y="322" font-size="18" font-weight="500" fill="#7a2712">ton menumpuk</text>
+        <text x="836" y="346" font-size="13.5" fill="#555e65">Sisa residu ke blok timbunan</text>
       </g>`;
-    return `<svg viewBox="0 0 1080 392" role="img" aria-label="Dari 1.624 ton per hari yang masuk TPA Benowo, 1.000 ton sanggup diolah (61,6%) dan 624 ton menumpuk tiap hari (38,4%)">${wideBody}</svg>`;
+    return `<svg viewBox="0 0 1080 370" role="img" aria-label="Dari 1.624 ton per hari yang masuk TPA Benowo, 1.000 ton sanggup diolah (61,6%) dan 624 ton menumpuk tiap hari (38,4%)">${wideBody}</svg>`;
   }
   const narrowQuery = matchMedia("(max-width: 700px)");
   const drawSplit = () => ($("#split").innerHTML = split(narrowQuery.matches));

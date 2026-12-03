@@ -20,9 +20,10 @@ body { padding: clamp(0px, 3vw, 30px) 0; }
 .cats { border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .cats legend, .weight { font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; }
 .cats input { position: absolute; opacity: 0; }
-.cats span { display: grid; justify-items: center; gap: 8px; padding: 16px 4px; border-radius: var(--r-lg); background: var(--mist); font-size: 0.9rem; border: 2px solid transparent; }
-.cats i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); }
+.cats span { display: grid; justify-items: center; gap: 8px; padding: 14px 4px; border-radius: var(--r-lg); background: var(--mist); font-size: 0.9rem; border: 2px solid transparent; transition: border-color 0.2s ease, background 0.2s ease; }
+.cats svg { width: 38px; height: 44px; transition: transform 0.2s ease; }
 .cats input:checked + span { border-color: var(--deep); background: var(--lime-soft); font-weight: 600; }
+.cats input:checked + span svg { transform: translateY(-2px) scale(1.06); }
 .cats input:focus-visible + span { outline: 3px solid var(--deep); outline-offset: 2px; }
 
 .weight span { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 8px; padding: 10px 20px; border-radius: var(--r-lg); background: var(--mist); font-size: 1.4rem; color: var(--muted); }
