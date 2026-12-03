@@ -1,6 +1,6 @@
 body { padding: clamp(0px, 3vw, 30px) 0; }
 .phone { max-width: 440px; margin: 0 auto; background: #fff; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow); }
-.head { position: relative; min-height: 232px; padding: 18px 22px; color: #fff; background: #13675a; overflow: hidden; }
+.head { position: relative; min-height: 232px; padding: 18px 22px 48px; color: #fff; background: #13675a; overflow: hidden; }
 .head-art { position: absolute; inset: 0; }
 .head-art svg { width: 100%; height: 100%; }
 .head > :not(.head-art) { position: relative; text-shadow: 0 2px 8px rgba(0, 35, 25, 0.6); }
@@ -9,6 +9,12 @@ body { padding: clamp(0px, 3vw, 30px) 0; }
 .head .brand img { background: #fff; border-radius: 50%; padding: 3px; }
 .head .chip { color: var(--night); text-shadow: none; box-shadow: none; }
 .head h1 { margin-top: 16px; font-size: 1.9rem; }
+#net {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+  padding: 4px 12px; border-radius: 99px; background: rgba(8, 46, 36, 0.52);
+  font-size: 0.82rem; font-weight: 500; text-shadow: none;
+}
+#net::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8ee84b; flex: none; }
 
 .body { display: grid; gap: 18px; padding: 24px 20px 30px; position: relative; margin-top: -26px; background: #fff; border-radius: 30px 30px 0 0; }
 .cats { border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
